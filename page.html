@@ -137,11 +137,17 @@
       white-space: nowrap;
       z-index: 10;
     }
+    /* 手機：連續快點時不要放大畫面 */
+    button { touch-action: manipulation; }
     .bigBtn.show { display: block; animation: fadeIn .3s ease-out; }
     #chanceBtn {
       left: 50%;
       top: 30%;
       transform: translate(-50%, -50%);
+      width: max-content;
+      max-width: 90vw;
+      white-space: normal;      /* 螢幕太窄時可以換行 */
+      line-height: 1.4;
       background: #7a5af5;
       box-shadow: 0 6px 0 #5639c4;
       opacity: 0;
@@ -168,6 +174,7 @@
       background: #fff;
       border-radius: 28px;
       padding: 40px 48px;
+      max-width: 90vw;
       text-align: center;
       animation: popIn .35s ease-out;
     }
@@ -189,6 +196,11 @@
       border-radius: 999px;
       box-shadow: 0 5px 0 #b03a77;
       cursor: pointer;
+    }
+    /* 手機（窄螢幕）時把彈出視窗的留白縮小 */
+    @media (max-width: 480px) {
+      #finalPopup .card { padding: 32px 20px; }
+      #finalPopup .emoji { font-size: 4rem; }
     }
     @keyframes popIn {
       from { transform: scale(.5); opacity: 0; }

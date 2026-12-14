@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的新網頁</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: #fff8ee;
+      color: #3b2f4a;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 頂部標題列 */
+    header {
+      background: linear-gradient(160deg, #ffb6d9, #ffd77a 55%, #9fe3ff);
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: #fff;
+      text-shadow: 0 3px 0 #e2559a;
+    }
+    header p {
+      margin-top: 6px;
+      font-weight: bold;
+      color: #5a3d6b;
+    }
+
+    /* 中間內容區 */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+    main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 開始按鈕 */
+    #startBtn {
+      padding: 18px 48px;
+      font-size: 1.6rem;
+      font-weight: bold;
+      font-family: inherit;
+      color: #fff;
+      background: #e2559a;
+      border: none;
+      border-radius: 999px;
+      box-shadow: 0 6px 0 #b03a77;
+      cursor: pointer;
+    }
+    #startBtn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b03a77;
+    }
+
+    /* 按下開始後出現的整個畫面（蓋在最上面） */
+    #stage {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    #stage.show { display: block; }
+    #stage svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 箭頭：線先畫出來，箭頭尖再出現 */
+    #arrowLine {
+      stroke: #e2559a;
+      stroke-width: 10;
+      stroke-linecap: round;
+      fill: none;
+    }
+    #arrowHead {
+      fill: #e2559a;
+      opacity: 0;
+    }
+    #stage.show #arrowHead { animation: fadeIn .2s ease-out .9s forwards; }
+
+    /* 起點上方的字 */
+    #lookText {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: bold;
+      color: #3b2f4a;
+      white-space: nowrap;
+      animation: fadeIn .3s ease-out;
+    }
+
+    /* 右下角的字 */
+    #cornerText {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      padding: 10px 18px;
+      font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+      font-weight: bold;
+      color: #fff;
+      background: #3b2f4a;
+      border-radius: 16px;
+      opacity: 0;
+    }
+    #stage.show #cornerText { animation: fadeIn .3s ease-out 1.1s forwards; }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* 「再給你一次機會」按鈕 和 「繼續」按鈕 */
+    .bigBtn {
+      position: fixed;
+      display: none;
+      padding: 16px 36px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      font-family: inherit;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    .bigBtn.show { display: block; animation: fadeIn .3s ease-out; }
+    #chanceBtn {
+      left: 50%;
+      top: 30%;
+      transform: translate(-50%, -50%);
+      background: #7a5af5;
+      box-shadow: 0 6px 0 #5639c4;
+      opacity: 0;
+    }
+    #chanceBtn.show { animation: fadeIn .3s ease-out forwards; }
+    #continueBtn {
+      background: #2bb673;
+      box-shadow: 0 6px 0 #1d8a55;
+      transition: left .2s ease, top .2s ease;
+    }
+
+    /* 最後彈出來的視窗 */
+    #finalPopup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 47, 74, .6);
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+    #finalPopup.show { display: flex; }
+    #finalPopup .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 40px 48px;
+      text-align: center;
+      animation: popIn .35s ease-out;
+    }
+    #finalPopup .emoji { font-size: 5rem; }
+    #finalPopup h2 {
+      margin-top: 8px;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      color: #e2559a;
+    }
+    #restartBtn {
+      margin-top: 24px;
+      padding: 14px 36px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      font-family: inherit;
+      color: #fff;
+      background: #e2559a;
+      border: none;
+      border-radius: 999px;
+      box-shadow: 0 5px 0 #b03a77;
+      cursor: pointer;
+    }
+    @keyframes popIn {
+      from { transform: scale(.5); opacity: 0; }
+      to   { transform: scale(1);  opacity: 1; }
+    }
+
+    /* 底部 */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: .9rem;
+      color: #8a7a96;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>網頁標題</h1>
+    <p>這裡放一句簡短的介紹</p>
+  </header>
+
+  <main>
+    <button id="startBtn">開始</button>
+  </main>
+
+  <footer>Made by eden</footer>
+
+  <div id="stage">
+    <svg>
+      <line id="arrowLine"></line>
+      <polygon id="arrowHead"></polygon>
+    </svg>
+    <div id="lookText">看左下角</div>
+    <div id="cornerText">這裡是右下角，你個傻子！</div>
+  </div>
+
+  <button id="chanceBtn" class="bigBtn">再給你一次機會，讓你證明你自己</button>
+  <button id="continueBtn" class="bigBtn">繼續</button>
+
+  <div id="finalPopup">
+    <div class="card">
+      <div class="emoji">🤪</div>
+      <h2>不管怎樣你都是傻子！</h2>
+      <button id="restartBtn">重新開始</button>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const stage = document.getElementById("stage");
+    const line = document.getElementById("arrowLine");
+    const head = document.getElementById("arrowHead");
+    const lookText = document.getElementById("lookText");
+    const cornerText = document.getElementById("cornerText");
+
+    // 依照視窗大小，算出箭頭從畫面中間到右下角的位置
+    function drawArrow() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      // 起點：畫面正中間
+      const x1 = w / 2;
+      const y1 = h / 2;
+
+      // 終點：右下角那段字的左上方一點點
+      const box = cornerText.getBoundingClientRect();
+      const x2 = box.left - 10;
+      const y2 = box.top - 10;
+
+      // 箭頭尖的三角形
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      const size = 34;
+      const spread = Math.PI / 7;
+      const p1 = [x2, y2];
+      const p2 = [x2 - size * Math.cos(angle - spread), y2 - size * Math.sin(angle - spread)];
+      const p3 = [x2 - size * Math.cos(angle + spread), y2 - size * Math.sin(angle + spread)];
+
+      // 線停在三角形裡面，箭頭尖才會是尖的
+      const lx2 = x2 - size * 0.7 * Math.cos(angle);
+      const ly2 = y2 - size * 0.7 * Math.sin(angle);
+
+      line.setAttribute("x1", x1);
+      line.setAttribute("y1", y1);
+      line.setAttribute("x2", lx2);
+      line.setAttribute("y2", ly2);
+      head.setAttribute("points", [p1, p2, p3].map(p => p.join(",")).join(" "));
+
+      // 「看左下角」放在起點正上方
+      lookText.style.left = x1 + "px";
+      lookText.style.top = (y1 - 16) + "px";
+
+      return Math.hypot(lx2 - x1, ly2 - y1);
+    }
+
+    startBtn.addEventListener("click", () => {
+      startBtn.style.visibility = "hidden";
+      stage.classList.add("show");
+
+      // 讓線像是被畫出來一樣
+      const length = drawArrow();
+      line.style.strokeDasharray = length;
+      line.style.strokeDashoffset = length;
+      line.getBoundingClientRect();   // 讓瀏覽器先套用起始狀態
+      line.style.transition = "stroke-dashoffset .9s ease-in-out";
+      line.style.strokeDashoffset = 0;
+
+      // 右下角的字出現後，再跳出「再給你一次機會」按鈕
+      setTimeout(() => chanceBtn.classList.add("show"), 1800);
+    });
+
+    // ===== 再給你一次機會 → 一直按「繼續」 =====
+    const chanceBtn = document.getElementById("chanceBtn");
+    const continueBtn = document.getElementById("continueBtn");
+    const finalPopup = document.getElementById("finalPopup");
+
+    const totalClicks = 10;   // 要按幾次「繼續」才會結束
+    let clicks = 0;
+
+    // 把「繼續」按鈕移到畫面上隨機的位置（不會跑出畫面）
+    function moveContinueBtn() {
+      const margin = 20;
+      const maxX = window.innerWidth - continueBtn.offsetWidth - margin;
+      const maxY = window.innerHeight - continueBtn.offsetHeight - margin;
+      continueBtn.style.left = (margin + Math.random() * (maxX - margin)) + "px";
+      continueBtn.style.top = (margin + Math.random() * (maxY - margin)) + "px";
+    }
+
+    chanceBtn.addEventListener("click", () => {
+      // 把箭頭那一幕收起來，換成「繼續」按鈕
+      chanceBtn.classList.remove("show");
+      stage.classList.remove("show");
+      continueBtn.classList.add("show");
+      moveContinueBtn();
+    });
+
+    continueBtn.addEventListener("click", () => {
+      clicks++;
+      if (clicks >= totalClicks) {
+        // 按完最後一下，彈出結果
+        continueBtn.classList.remove("show");
+        finalPopup.classList.add("show");
+      } else {
+        moveContinueBtn();
+      }
+    });
+
+    // ===== 重新開始：全部回到第一步 =====
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      finalPopup.classList.remove("show");
+      clicks = 0;
+      line.style.transition = "none";   // 下次畫箭頭時才會從頭畫
+      startBtn.style.visibility = "visible";
+    });
+
+    // 視窗大小改變時重新計算箭頭位置
+    window.addEventListener("resize", () => {
+      if (!stage.classList.contains("show")) return;
+      const length = drawArrow();
+      line.style.transition = "none";
+      line.style.strokeDasharray = length;
+      line.style.strokeDashoffset = 0;
+    });
+  </script>
+
+</body>
+</html>

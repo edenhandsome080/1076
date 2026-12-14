@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蛋仔派對介紹</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      color: #3b2f4a;
+      background: #fff8ee;
+      line-height: 1.7;
+    }
+
+    /* ===== 頂部大標題 ===== */
+    header {
+      background: linear-gradient(160deg, #ffb6d9 0%, #ffd77a 55%, #9fe3ff 100%);
+      text-align: center;
+      padding: 60px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    header h1 {
+      font-size: clamp(2.4rem, 8vw, 4.5rem);
+      color: #fff;
+      text-shadow: 0 4px 0 #e2559a, 0 8px 18px rgba(0,0,0,.15);
+      letter-spacing: 4px;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #5a3d6b;
+      font-weight: bold;
+    }
+
+    /* ===== 用 CSS 畫的蛋仔 ===== */
+    .eggs {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .egg {
+      width: 90px;
+      height: 110px;
+      border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+      position: relative;
+      box-shadow: inset -8px -10px 0 rgba(0,0,0,.08), 0 8px 0 rgba(0,0,0,.08);
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+    .egg:nth-child(2) { width: 110px; height: 135px; animation-delay: .2s; }
+    .egg:nth-child(3) { animation-delay: .4s; }
+    .egg.pink   { background: #ff8fc4; }
+    .egg.yellow { background: #ffe066; }
+    .egg.blue   { background: #7fd3ff; }
+
+    .egg::before, .egg::after {          /* 眼睛 */
+      content: "";
+      position: absolute;
+      top: 40%;
+      width: 12%;
+      height: 14%;
+      background: #3b2f4a;
+      border-radius: 50%;
+    }
+    .egg::before { left: 30%; }
+    .egg::after  { right: 30%; }
+    .egg span {                           /* 嘴巴和腮紅 */
+      position: absolute;
+      top: 58%;
+      left: 50%;
+      width: 22%;
+      height: 10%;
+      border-bottom: 4px solid #3b2f4a;
+      border-radius: 0 0 50% 50%;
+      transform: translateX(-50%);
+    }
+    .egg span::before, .egg span::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      width: 70%;
+      height: 90%;
+      background: rgba(255, 90, 140, .45);
+      border-radius: 50%;
+    }
+    .egg span::before { left: -110%; }
+    .egg span::after  { right: -110%; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      40%      { transform: translateY(-22px) scale(.96, 1.04); }
+      60%      { transform: translateY(0) scale(1.06, .94); }
+    }
+
+    /* ===== 內容區 ===== */
+    main {
+      max-width: 960px;
+      margin: -40px auto 0;
+      padding: 0 20px 40px;
+      position: relative;
+    }
+    section {
+      background: #fff;
+      border-radius: 28px;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 0 #f3e3cf;
+    }
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+      color: #e2559a;
+    }
+    h2::before { content: "🥚 "; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
+    .card {
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+    }
+    .card .icon { font-size: 2.6rem; }
+    .card h3 { margin: 6px 0; font-size: 1.2rem; }
+    .card:nth-child(4n+1) { background: #ffe3f1; }
+    .card:nth-child(4n+2) { background: #fff3c4; }
+    .card:nth-child(4n+3) { background: #dff4ff; }
+    .card:nth-child(4n+4) { background: #e6ffe3; }
+
+    ol.tips { padding-left: 1.4em; }
+    ol.tips li { margin-bottom: 8px; }
+    ol.tips b { color: #e2559a; }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 40px;
+      font-size: .9rem;
+      color: #8a7a96;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>蛋仔派對</h1>
+    <p>圓滾滾的蛋仔，一起闖關、一起歡樂！</p>
+    <div class="eggs">
+      <div class="egg pink"><span></span></div>
+      <div class="egg yellow"><span></span></div>
+      <div class="egg blue"><span></span></div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>蛋仔派對是什麼？</h2>
+      <p>
+        《蛋仔派對》是由網易推出的多人派對闖關遊戲，2022 年上線，可以用手機遊玩。
+        玩家會化身成圓滾滾、軟綿綿的「蛋仔」，和其他玩家一起在各種充滿機關的關卡裡
+        跑、跳、滾、撞，一輪一輪闖關，努力成為最後的贏家！
+      </p>
+    </section>
+
+    <section>
+      <h2>怎麼玩？</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🏃</div>
+          <h3>闖關競速</h3>
+          <p>躲開障礙、衝過終點，太慢的蛋仔會被淘汰。</p>
+        </div>
+        <div class="card">
+          <div class="icon">🏆</div>
+          <h3>多輪淘汰</h3>
+          <p>每一局有好幾輪，撐到最後的蛋仔就能奪冠。</p>
+        </div>
+        <div class="card">
+          <div class="icon">🤸</div>
+          <h3>跳、撲、滾</h3>
+          <p>用跳躍和翻滾移動，還能撲倒或抓住其他蛋仔。</p>
+        </div>
+        <div class="card">
+          <div class="icon">👫</div>
+          <h3>和朋友組隊</h3>
+          <p>邀請好朋友一起玩，互相幫忙（或互相搗蛋）！</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>好玩的特色</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🛠️</div>
+          <h3>蛋仔工坊</h3>
+          <p>自己動手設計地圖，分享給全世界的玩家來挑戰。</p>
+        </div>
+        <div class="card">
+          <div class="icon">👗</div>
+          <h3>超多造型</h3>
+          <p>幫蛋仔換上各種可愛服裝，打造獨一無二的自己。</p>
+        </div>
+        <div class="card">
+          <div class="icon">🗺️</div>
+          <h3>關卡多變</h3>
+          <p>旋轉平台、彈跳床、滾來滾去的大球，每次都不一樣。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>新手小技巧</h2>
+      <ol class="tips">
+        <li><b>看準時機再跳</b>：旋轉的障礙物有固定節奏，先觀察一下再衝。</li>
+        <li><b>不用一直搶第一</b>：大部分關卡只要不被淘汰就能晉級，穩穩走最重要。</li>
+        <li><b>多用翻滾</b>：翻滾可以多衝一小段，常常能救自己一命。</li>
+        <li><b>小心被撲倒</b>：人多的地方容易被撞，可以繞一點遠路。</li>
+        <li><b>玩玩看工坊地圖</b>：很多玩家做的地圖超有創意，也是練習的好地方。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    這是粉絲自己製作的介紹頁，並非官方網站。《蛋仔派對》相關名稱屬於其權利人。<br>
+    Made with ❤️ by eden
+  </footer>
+
+</body>
+</html>
